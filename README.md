@@ -4,11 +4,22 @@
 
 ## وضعیت
 
-در مرحله برنامه‌ریزی. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
+بک‌اند (PHP + SQLite) کامل شده و همه نیازمندی‌های SRS را پوشش می‌دهد. فرانت‌اند هنوز ساخته نشده. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
+
+## بک‌اند
+
+راه‌اندازی، تست و لیست مسیرهای API در [backend/README.md](backend/README.md) است.
+
+```bash
+cd backend
+php bin/init-db.php
+php -S localhost:8000 -t public
+php tests/run.php
+```
 
 ## دیتابیس
 
-فایل [database/schema.sql](database/schema.sql) شامل ۹ جدول (کاربران، حساب‌ها، دسته‌ها، تراکنش‌ها، انتقال بین حساب‌ها، برچسب‌ها، بودجه، تراکنش‌های تکراری و اهداف پس‌انداز)، ۴ view گزارش (موجودی حساب‌ها، خلاصه ماهانه، هزینه به تفکیک دسته، وضعیت بودجه) و داده نمونه برای دو کاربر است.
+فایل [database/schema.sql](database/schema.sql) شامل ۱۰ جدول (کاربران، حساب‌ها، دسته‌ها، تراکنش‌ها، انتقال بین حساب‌ها، برچسب‌ها، بودجه، تراکنش‌های تکراری، اهداف پس‌انداز و توکن‌های ورود)، ۴ view گزارش (موجودی حساب‌ها، خلاصه ماهانه، هزینه به تفکیک دسته، وضعیت بودجه) و داده نمونه برای دو کاربر است (ali@example.com و sara@example.com با رمز password123).
 
 ساخت دیتابیس با SQLite:
 
@@ -22,4 +33,5 @@ sqlite3 mini_financial.db < database/schema.sql
 - [Use Cases](docs/use-cases.md)
 - [Activity Diagrams](docs/activity-diagrams.md)
 - [Class Diagram](docs/class-diagram.md)
+- [GRASP](docs/grasp.md)
 - [DB Tables](docs/database.md)

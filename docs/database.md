@@ -12,6 +12,7 @@ erDiagram
     users ||--o{ budgets : "تعیین می‌کند"
     users ||--o{ recurring_transactions : "تعریف می‌کند"
     users ||--o{ savings_goals : "دارد"
+    users ||--o{ api_tokens : "نشست ورود"
     accounts ||--o{ transactions : "شامل"
     accounts ||--o{ transfers : "مبدأ"
     accounts ||--o{ transfers : "مقصد"
@@ -109,6 +110,13 @@ erDiagram
         INTEGER saved_amount
         TEXT deadline
         INTEGER is_achieved
+        TEXT created_at
+    }
+    api_tokens {
+        INTEGER id PK
+        INTEGER user_id FK
+        TEXT token_hash UK
+        TEXT expires_at
         TEXT created_at
     }
 ```
@@ -234,6 +242,18 @@ erDiagram
 | is_achieved | INTEGER | ۰ یا ۱ |
 | created_at | TEXT | زمان ایجاد |
 
+### api_tokens (توکن‌های ورود)
+
+بعد از ورود، بک‌اند یک توکن تصادفی به کاربر می‌دهد. فقط hash (SHA-256) توکن ذخیره می‌شود و با خروج کاربر حذف می‌شود.
+
+| ستون | نوع | قید |
+|---|---|---|
+| id | INTEGER | کلید اصلی |
+| user_id | INTEGER | کلید خارجی به users |
+| token_hash | TEXT | الزامی، یکتا |
+| expires_at | TEXT | زمان انقضا (۳۰ روز بعد از ورود) |
+| created_at | TEXT | زمان ایجاد |
+
 ## روابط جداول
 
 | جدول مبدأ | جدول مقصد | نوع رابطه | توضیح |
@@ -246,6 +266,7 @@ erDiagram
 | users | budgets | one to many | هر کاربر چند بودجه دارد |
 | users | recurring_transactions | one to many | هر کاربر چند تراکنش تکراری دارد |
 | users | savings_goals | one to many | هر کاربر چند هدف پس‌انداز دارد |
+| users | api_tokens | one to many | هر کاربر می‌تواند روی چند دستگاه وارد شده باشد |
 | accounts | transactions | one to many | هر تراکنش در یک حساب ثبت می‌شود |
 | accounts | transfers | one to many (دو بار) | هر انتقال یک حساب مبدأ و یک حساب مقصد دارد |
 | accounts | recurring_transactions | one to many | هر تراکنش تکراری به یک حساب وصل است |
