@@ -1,13 +1,25 @@
-import { INestApplication } from '@nestjs/common';
-import { ApiExceptionFilter } from './common/api-exception.filter';
-import { DataInterceptor } from './common/data.interceptor';
-import { createValidationPipe } from './common/validation';
+import {
+  INestApplication,
+  ValidationPipe,
+  VersioningType,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { useContainer } from 'class-validator';
+import { ICorsConfig } from '@config/interfaces/cors-config.interface';
+import { AppModule } from './app.module';
+import { validationPipeOptions } from './utils/validation-options';
 
-/** Global HTTP setup, shared by main.ts and the tests. */
+/** Global HTTP setup, shared by main.ts and the e2e tests. */
 export function configureApp(app: INestApplication): INestApplication {
-  app.useGlobalPipes(createValidationPipe());
-  app.useGlobalFilters(new ApiExceptionFilter());
-  app.useGlobalInterceptors(new DataInterceptor());
+  useContainer(app.select(AppModule), { fallbackOnErrors: true });
+
+  app.setGlobalPrefix('api');
+  app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
+
+  const corsConfig = app.get(ConfigService).get<ICorsConfig>('cors');
+  app.enableCors(corsConfig);
+
+  app.useGlobalPipes(new ValidationPipe(validationPipeOptions));
   app.enableShutdownHooks();
   return app;
 }

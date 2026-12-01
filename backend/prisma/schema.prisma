@@ -1,0 +1,188 @@
+// Mirrors database/schema.sql. Tables, CHECK constraints and report views are created
+// by prisma/migrations/*_init/migration.sql; sample data comes from src/prisma/seed.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    Int                    @id @default(autoincrement())
+  fullName              String                 @map("full_name")
+  email                 String                 @unique(map: "sqlite_autoindex_users_1")
+  passwordHash          String                 @map("password_hash")
+  currency              String                 @default("IRT")
+  createdAt             String                 @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  accounts              Account[]
+  apiTokens             ApiToken[]
+  budgets               Budget[]
+  categories            Category[]
+  recurringTransactions RecurringTransaction[]
+  savingsGoals          SavingsGoal[]
+  tags                  Tag[]
+  transactions          Transaction[]
+  transfers             Transfer[]
+
+  @@map("users")
+}
+
+model ApiToken {
+  id        Int    @id @default(autoincrement())
+  userId    Int    @map("user_id")
+  tokenHash String @unique(map: "sqlite_autoindex_api_tokens_1") @map("token_hash")
+  expiresAt String @map("expires_at")
+  createdAt String @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("api_tokens")
+}
+
+model Account {
+  id                    Int                    @id @default(autoincrement())
+  userId                Int                    @map("user_id")
+  name                  String
+  type                  String
+  initialBalance        BigInt                 @default(0) @map("initial_balance")
+  isActive              Boolean                @default(true) @map("is_active")
+  createdAt             String                 @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  user                  User                   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  recurringTransactions RecurringTransaction[]
+  transactions          Transaction[]
+  transfersIn           Transfer[]             @relation("TransferTo")
+  transfersOut          Transfer[]             @relation("TransferFrom")
+
+  @@unique([userId, name], map: "sqlite_autoindex_accounts_1")
+  @@index([userId], map: "idx_accounts_user")
+  @@map("accounts")
+}
+
+model Category {
+  id                    Int                    @id @default(autoincrement())
+  userId                Int?                   @map("user_id")
+  name                  String
+  type                  String
+  color                 String?
+  createdAt             String                 @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  user                  User?                  @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  budgets               Budget[]
+  recurringTransactions RecurringTransaction[]
+  transactions          Transaction[]
+
+  @@unique([userId, name, type], map: "sqlite_autoindex_categories_1")
+  @@map("categories")
+}
+
+model Transaction {
+  id          Int              @id @default(autoincrement())
+  userId      Int              @map("user_id")
+  accountId   Int              @map("account_id")
+  categoryId  Int?             @map("category_id")
+  type        String
+  amount      BigInt
+  occurredOn  String           @map("occurred_on")
+  description String?
+  createdAt   String           @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  tags        TransactionTag[]
+  category    Category?        @relation(fields: [categoryId], references: [id], onUpdate: NoAction)
+  account     Account          @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([categoryId], map: "idx_transactions_category")
+  @@index([accountId], map: "idx_transactions_account")
+  @@index([userId, occurredOn], map: "idx_transactions_user_date")
+  @@map("transactions")
+}
+
+model Transfer {
+  id            Int     @id @default(autoincrement())
+  userId        Int     @map("user_id")
+  fromAccountId Int     @map("from_account_id")
+  toAccountId   Int     @map("to_account_id")
+  amount        BigInt
+  occurredOn    String  @map("occurred_on")
+  description   String?
+  createdAt     String  @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  toAccount     Account @relation("TransferTo", fields: [toAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  fromAccount   Account @relation("TransferFrom", fields: [fromAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId, occurredOn], map: "idx_transfers_user_date")
+  @@map("transfers")
+}
+
+model Tag {
+  id           Int              @id @default(autoincrement())
+  userId       Int              @map("user_id")
+  name         String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  transactions TransactionTag[]
+
+  @@unique([userId, name], map: "sqlite_autoindex_tags_1")
+  @@map("tags")
+}
+
+model TransactionTag {
+  transactionId Int         @map("transaction_id")
+  tagId         Int         @map("tag_id")
+  tag           Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([transactionId, tagId])
+  @@map("transaction_tags")
+}
+
+model Budget {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  categoryId  Int      @map("category_id")
+  amount      BigInt
+  periodStart String   @map("period_start")
+  periodEnd   String   @map("period_end")
+  createdAt   String   @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([userId, categoryId, periodStart], map: "sqlite_autoindex_budgets_1")
+  @@index([userId, periodStart], map: "idx_budgets_user_period")
+  @@map("budgets")
+}
+
+model RecurringTransaction {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  accountId   Int       @map("account_id")
+  categoryId  Int?      @map("category_id")
+  type        String
+  amount      BigInt
+  frequency   String
+  startOn     String    @map("start_on")
+  endOn       String?   @map("end_on")
+  nextRunOn   String    @map("next_run_on")
+  description String?
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   String    @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  category    Category? @relation(fields: [categoryId], references: [id], onUpdate: NoAction)
+  account     Account   @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([isActive, nextRunOn], map: "idx_recurring_next_run")
+  @@map("recurring_transactions")
+}
+
+model SavingsGoal {
+  id           Int     @id @default(autoincrement())
+  userId       Int     @map("user_id")
+  name         String
+  targetAmount BigInt  @map("target_amount")
+  savedAmount  BigInt  @default(0) @map("saved_amount")
+  deadline     String?
+  isAchieved   Boolean @default(false) @map("is_achieved")
+  createdAt    String  @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at")
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("savings_goals")
+}
