@@ -4,7 +4,7 @@
 
 ## وضعیت
 
-بک‌اند (NestJS + SQLite) کامل شده و همه نیازمندی‌های SRS را پوشش می‌دهد. فرانت‌اند هنوز ساخته نشده. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
+بک‌اند (NestJS + Prisma + SQLite) کامل شده و همه نیازمندی‌های SRS را پوشش می‌دهد. فرانت‌اند هنوز ساخته نشده. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
 
 ## بک‌اند
 
@@ -12,10 +12,11 @@
 
 ```bash
 cd backend
+cp .env.example .env
 npm install
-npm run db:init
-npm run start:dev   # http://localhost:3000/api
-npm test
+npm run db:setup
+npm run start:dev   # http://localhost:3000/api/v1
+npm run test:all
 ```
 
 ## دیتابیس

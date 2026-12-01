@@ -6,7 +6,7 @@ CREATE TABLE users (
     email         TEXT    NOT NULL UNIQUE,
     password_hash TEXT    NOT NULL,
     currency      TEXT    NOT NULL DEFAULT 'IRT',
-    created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+    created_at    TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE accounts (
@@ -14,9 +14,9 @@ CREATE TABLE accounts (
     user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     name            TEXT    NOT NULL,
     type            TEXT    NOT NULL CHECK (type IN ('cash', 'bank', 'card', 'wallet')),
-    initial_balance INTEGER NOT NULL DEFAULT 0,
-    is_active       INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
-    created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
+    initial_balance BIGINT NOT NULL DEFAULT 0,
+    is_active       BOOLEAN NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    created_at      TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (user_id, name)
 );
 
@@ -26,7 +26,7 @@ CREATE TABLE categories (
     name       TEXT    NOT NULL,
     type       TEXT    NOT NULL CHECK (type IN ('income', 'expense')),
     color      TEXT,
-    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    created_at TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (user_id, name, type)
 );
 
@@ -36,10 +36,10 @@ CREATE TABLE transactions (
     account_id  INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
     category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,
     type        TEXT    NOT NULL CHECK (type IN ('income', 'expense')),
-    amount      INTEGER NOT NULL CHECK (amount > 0),
+    amount      BIGINT  NOT NULL CHECK (amount > 0),
     occurred_on TEXT    NOT NULL,
     description TEXT,
-    created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+    created_at  TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE transfers (
@@ -47,10 +47,10 @@ CREATE TABLE transfers (
     user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     from_account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
     to_account_id   INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
-    amount          INTEGER NOT NULL CHECK (amount > 0),
+    amount          BIGINT  NOT NULL CHECK (amount > 0),
     occurred_on     TEXT    NOT NULL,
     description     TEXT,
-    created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
+    created_at      TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CHECK (from_account_id <> to_account_id)
 );
 
@@ -71,10 +71,10 @@ CREATE TABLE budgets (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     category_id  INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
-    amount       INTEGER NOT NULL CHECK (amount > 0),
+    amount       BIGINT  NOT NULL CHECK (amount > 0),
     period_start TEXT    NOT NULL,
     period_end   TEXT    NOT NULL,
-    created_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+    created_at   TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CHECK (period_end >= period_start),
     UNIQUE (user_id, category_id, period_start)
 );
@@ -85,25 +85,25 @@ CREATE TABLE recurring_transactions (
     account_id  INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
     category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,
     type        TEXT    NOT NULL CHECK (type IN ('income', 'expense')),
-    amount      INTEGER NOT NULL CHECK (amount > 0),
+    amount      BIGINT  NOT NULL CHECK (amount > 0),
     frequency   TEXT    NOT NULL CHECK (frequency IN ('daily', 'weekly', 'monthly', 'yearly')),
     start_on    TEXT    NOT NULL,
     end_on      TEXT,
     next_run_on TEXT    NOT NULL,
     description TEXT,
-    is_active   INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
-    created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+    is_active   BOOLEAN NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    created_at  TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE savings_goals (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     name          TEXT    NOT NULL,
-    target_amount INTEGER NOT NULL CHECK (target_amount > 0),
-    saved_amount  INTEGER NOT NULL DEFAULT 0 CHECK (saved_amount >= 0),
+    target_amount BIGINT  NOT NULL CHECK (target_amount > 0),
+    saved_amount  BIGINT  NOT NULL DEFAULT 0 CHECK (saved_amount >= 0),
     deadline      TEXT,
-    is_achieved   INTEGER NOT NULL DEFAULT 0 CHECK (is_achieved IN (0, 1)),
-    created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+    is_achieved   BOOLEAN NOT NULL DEFAULT 0 CHECK (is_achieved IN (0, 1)),
+    created_at    TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE api_tokens (
@@ -111,7 +111,7 @@ CREATE TABLE api_tokens (
     user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     token_hash TEXT    NOT NULL UNIQUE,
     expires_at TEXT    NOT NULL,
-    created_at TEXT    NOT NULL DEFAULT (datetime('now'))
+    created_at TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_accounts_user              ON accounts (user_id);
