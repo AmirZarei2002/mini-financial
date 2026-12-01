@@ -197,8 +197,8 @@ INSERT INTO categories (user_id, name, type, color) VALUES
     (NULL, 'سایر هزینه‌ها',    'expense', '#757575');
 
 INSERT INTO users (full_name, email, password_hash) VALUES
-    ('علی رضایی', 'ali@example.com',  '$2y$12$eYGKo00hanTiQejR4URuqOCiZFZ3RthFq0xKfovZF7LR14BuOD5ia'),
-    ('سارا احمدی', 'sara@example.com', '$2y$12$eYGKo00hanTiQejR4URuqOCiZFZ3RthFq0xKfovZF7LR14BuOD5ia');
+    ('علی رضایی', 'ali@example.com',  '$2b$10$kP1hRoIhtnAY9at1jTeN6.0qaj7Ts4fw0t79JW/HcHybcrhkc0T3.'),
+    ('سارا احمدی', 'sara@example.com', '$2b$10$kP1hRoIhtnAY9at1jTeN6.0qaj7Ts4fw0t79JW/HcHybcrhkc0T3.');
 
 INSERT INTO categories (user_id, name, type, color) VALUES
     (1, 'باشگاه', 'expense', '#c0ca33'),
