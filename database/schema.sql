@@ -106,6 +106,14 @@ CREATE TABLE savings_goals (
     created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE api_tokens (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token_hash TEXT    NOT NULL UNIQUE,
+    expires_at TEXT    NOT NULL,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX idx_accounts_user              ON accounts (user_id);
 CREATE INDEX idx_transactions_user_date     ON transactions (user_id, occurred_on);
 CREATE INDEX idx_transactions_account       ON transactions (account_id);
@@ -189,8 +197,8 @@ INSERT INTO categories (user_id, name, type, color) VALUES
     (NULL, 'سایر هزینه‌ها',    'expense', '#757575');
 
 INSERT INTO users (full_name, email, password_hash) VALUES
-    ('علی رضایی', 'ali@example.com',  'demo-placeholder-hash'),
-    ('سارا احمدی', 'sara@example.com', 'demo-placeholder-hash');
+    ('علی رضایی', 'ali@example.com',  '$2y$12$eYGKo00hanTiQejR4URuqOCiZFZ3RthFq0xKfovZF7LR14BuOD5ia'),
+    ('سارا احمدی', 'sara@example.com', '$2y$12$eYGKo00hanTiQejR4URuqOCiZFZ3RthFq0xKfovZF7LR14BuOD5ia');
 
 INSERT INTO categories (user_id, name, type, color) VALUES
     (1, 'باشگاه', 'expense', '#c0ca33'),
