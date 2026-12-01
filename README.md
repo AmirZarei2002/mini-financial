@@ -8,7 +8,7 @@
 
 ## بک‌اند
 
-راه‌اندازی، تست و لیست مسیرهای API در [backend/README.md](backend/README.md) است.
+راهنمای کامل برای اعضای تیم: [docs/backend-guide.md](docs/backend-guide.md). خلاصه راه‌اندازی و مسیرهای API در [backend/README.md](backend/README.md) است.
 
 ```bash
 cd backend
@@ -36,4 +36,5 @@ sqlite3 mini_financial.db < database/schema.sql
 - [Activity Diagrams](docs/activity-diagrams.md)
 - [Class Diagram](docs/class-diagram.md)
 - [GRASP](docs/grasp.md)
+- [راهنمای کامل بک‌اند](docs/backend-guide.md) (برای اعضای تیم)
 - [DB Tables](docs/database.md)

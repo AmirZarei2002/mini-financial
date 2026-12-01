@@ -1,6 +1,6 @@
 # بک‌اند Mini Financial
 
-API فارسی سیستم مدیریت مالی شخصی با **NestJS**، **Prisma** و **SQLite**. ساختار پروژه نسخه سبک‌شده [nestjs-starter-kit](https://github.com/AmirZarei2002/nestjs-starter-kit) است. توضیح الگوهای GRASP: [docs/grasp.md](../docs/grasp.md).
+API فارسی سیستم مدیریت مالی شخصی با **NestJS**، **Prisma** و **SQLite**. ساختار پروژه نسخه سبک‌شده [nestjs-starter-kit](https://github.com/AmirZarei2002/nestjs-starter-kit) است. توضیح الگوهای GRASP: [docs/grasp.md](../docs/grasp.md). راهنمای کامل برای اعضای تیم (معماری، مسیر یک درخواست، اضافه کردن ویژگی، تست، رفع مشکلات): [docs/backend-guide.md](../docs/backend-guide.md).
 
 ## پکیج‌ها
 
