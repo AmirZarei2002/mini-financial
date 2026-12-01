@@ -4,7 +4,7 @@
 
 ## وضعیت
 
-بک‌اند (PHP + SQLite) کامل شده و همه نیازمندی‌های SRS را پوشش می‌دهد. فرانت‌اند هنوز ساخته نشده. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
+بک‌اند (NestJS + SQLite) کامل شده و همه نیازمندی‌های SRS را پوشش می‌دهد. فرانت‌اند هنوز ساخته نشده. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
 
 ## بک‌اند
 
@@ -12,9 +12,10 @@
 
 ```bash
 cd backend
-php bin/init-db.php
-php -S localhost:8000 -t public
-php tests/run.php
+npm install
+npm run db:init
+npm run start:dev   # http://localhost:3000/api
+npm test
 ```
 
 ## دیتابیس
