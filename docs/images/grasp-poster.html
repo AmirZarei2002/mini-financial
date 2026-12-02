@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>GRASP poster - Mini Financial</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-2: #213a66;
+    --blue-band: #dbe7f5;
+    --border: #2b4a7a;
+    --gold: #f2b631;
+    --text: #1d2433;
+    --code-bg: #f4f7fb;
+    --code-border: #b9c8de;
+    --kw: #2347a8;
+    --type: #1c6aa5;
+    --str: #1d7a4c;
+    --cm: #7d8796;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: 'Vazirmatn', sans-serif;
+    color: var(--text);
+  }
+  .poster {
+    width: 1720px;
+    padding: 28px 26px 30px;
+    zoom: 2;
+    background: #fbfcfe;
+  }
+  .title {
+    margin: 0 auto 26px;
+    width: fit-content;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 14px 48px 16px;
+    font-size: 40px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #0f1a30;
+  }
+  .title .grasp { color: var(--gold); font-family: 'Vazirmatn', sans-serif; letter-spacing: 1px; }
+  .title .sub { display: block; text-align: center; font-size: 18px; font-weight: 600; color: #c8d4ea; margin-top: 2px; }
+
+  .row { display: flex; gap: 22px; margin-bottom: 22px; direction: ltr; }
+  .row.center { justify-content: center; }
+  .card {
+    flex: 1;
+    border: 2.5px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+    direction: rtl;
+  }
+  .row.center .card { flex: 0 0 1340px; }
+  .card h2 {
+    margin: 0;
+    background: var(--blue-band);
+    border-bottom: 2px solid var(--border);
+    text-align: center;
+    padding: 9px 12px 11px;
+    font-size: 29px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  .card h2 .en { direction: ltr; unicode-bidi: isolate; }
+  .body { padding: 14px 22px 18px; }
+  .body p { margin: 0 0 7px; font-size: 19px; line-height: 1.75; }
+  .body b.label { font-weight: 900; }
+  .cls { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--navy-2); direction: ltr; unicode-bidi: isolate; font-size: 17px; }
+
+  .visual { display: flex; direction: ltr; align-items: center; gap: 14px; margin-top: 12px; }
+  .uml {
+    border: 2px solid var(--navy);
+    background: #fff;
+    flex: none;
+    max-width: 300px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    box-shadow: 3px 3px 0 #d7dfeb;
+  }
+  .uml .name { text-align: center; font-weight: 600; font-size: 16px; padding: 5px 8px; border-bottom: 2px solid var(--navy); color: var(--navy); }
+  .uml .stereo { display: block; font-size: 12px; font-weight: 400; color: #55627a; }
+  .uml .sec { padding: 6px 10px; line-height: 1.6; white-space: pre; }
+  .uml .sec + .sec { border-top: 2px solid var(--navy); }
+  .arrow { flex: 0 0 56px; height: 24px; }
+  .code {
+    flex: 1;
+    background: var(--code-bg);
+    border: 1.5px solid var(--code-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
+    font-size: 13.5px;
+    line-height: 1.6;
+    white-space: pre;
+    min-width: 0;
+    color: #22304a;
+    direction: ltr;
+    text-align: left;
+  }
+  .code, .uml, .cls { font-variant-ligatures: none; }
+  .kw { color: var(--kw); font-weight: 600; }
+  .ty { color: var(--type); font-weight: 600; }
+  .cm { color: var(--cm); font-style: italic; }
+  .st { color: var(--str); }
+  .fn { color: #8a3fb0; }
+  .footer { text-align: center; font-size: 15px; color: #5b6880; margin-top: 4px; }
+  .footer .ltr { direction: ltr; unicode-bidi: isolate; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="title">الگوهای مهم <span class="grasp">GRASP</span> در سیستم مدیریت مالی شخصی
+    <span class="sub">بک‌اند NestJS + Prisma · پروژه Mini Financial</span>
+  </div>
+
+  <!-- Row 1: Information Expert (left), Creator (right) -->
+  <div class="row">
+    <div class="card">
+      <h2><span class="en">1. Information Expert</span> – کارشناس اطلاعات</h2>
+      <div class="body">
+        <p><b class="label">مفهوم:</b> مسئولیت را به کلاسی بدهید که بیشترین اطلاعات را درباره آن موضوع دارد.</p>
+        <p><b class="label">مثال در سیستم مدیریت مالی:</b> محاسبه موجودی حساب (قانون R4) باید در کلاس <span class="cls">AccountEntity</span> باشد، چون موجودی اولیه و جمع درآمدها، هزینه‌ها و انتقال‌ها آنجا نگهداری می‌شود.</p>
+        <div class="visual">
+          <div class="uml">
+            <div class="name">AccountEntity</div>
+            <div class="sec">- initialBalance: number
+- totalIncome: number
+- totalExpense: number
+- transfersIn: number
+- transfersOut: number</div>
+            <div class="sec">+ getCurrentBalance(): number</div>
+          </div>
+          <svg class="arrow" viewBox="0 0 56 24"><path d="M2 12 H48 M38 4 L50 12 L38 20" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="code"><span class="kw">class</span> <span class="ty">AccountEntity</span> {
+  <span class="fn">getCurrentBalance</span>(): <span class="ty">number</span> {
+    <span class="kw">return</span> <span class="kw">this</span>.initialBalance
+      + <span class="kw">this</span>.totalIncome
+      - <span class="kw">this</span>.totalExpense
+      + <span class="kw">this</span>.transfersIn
+      - <span class="kw">this</span>.transfersOut; <span class="cm">// R4</span>
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">2. Creator</span> – سازنده</h2>
+      <div class="body">
+        <p><b class="label">مفهوم:</b> ساختن یک شیء را به کلاسی بسپارید که آن را در بر می‌گیرد یا بیشترین اطلاعات لازم برای ساختنش را دارد.</p>
+        <p><b class="label">مثال در سیستم مدیریت مالی:</b> شیء <span class="cls">TransactionEntity</span> باید توسط <span class="cls">AccountEntity</span> ساخته شود، چون حساب تراکنش‌ها را در بر دارد و صاحب و شناسه لازم را دارد.</p>
+        <div class="visual">
+          <div class="uml">
+            <div class="name">AccountEntity</div>
+            <div class="sec">- id: number
+- userId: number
+- isActive: boolean</div>
+            <div class="sec">+ recordTransaction(
+    category, type,
+    amount, date
+  ): TransactionEntity</div>
+          </div>
+          <svg class="arrow" viewBox="0 0 56 24"><path d="M2 12 H48 M38 4 L50 12 L38 20" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="code"><span class="kw">class</span> <span class="ty">AccountEntity</span> {
+  <span class="fn">recordTransaction</span>(category, type,
+                    amount, date) {
+    category.<span class="fn">assertCanClassify</span>(type); <span class="cm">// R3</span>
+    <span class="kw">return new</span> <span class="ty">TransactionEntity</span>(
+      <span class="kw">null</span>, <span class="kw">this</span>.userId, <span class="kw">this</span>.id,
+      category.id, type, amount, date);
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Controller -->
+  <div class="row center">
+    <div class="card">
+      <h2><span class="en">3. Controller</span> – کنترل‌کننده</h2>
+      <div class="body">
+        <p><b class="label">مفهوم:</b> یک کلاس را برای هماهنگی و مدیریت جریان یک Use Case انتخاب کنید؛ خودش کار اصلی را انجام نمی‌دهد.</p>
+        <p><b class="label">مثال در سیستم مدیریت مالی:</b> <span class="cls">CreateTransactionUseCase</span> مسئول مدیریت Use Case «ثبت خرج و درآمد» (UC5) است: پیدا کردن حساب و دسته، ساخت تراکنش، ذخیره و هشدار بودجه.</p>
+        <div class="visual">
+          <div class="uml">
+            <div class="name">CreateTransactionUseCase</div>
+            <div class="sec">+ execute(userId, dto)</div>
+          </div>
+          <svg class="arrow" viewBox="0 0 56 24"><path d="M2 12 H48 M38 4 L50 12 L38 20" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="code"><span class="kw">class</span> <span class="ty">CreateTransactionUseCase</span> {
+  <span class="kw">async</span> <span class="fn">execute</span>(userId, dto) {
+    <span class="kw">const</span> account = <span class="kw">await</span> <span class="kw">this</span>.references.<span class="fn">account</span>(dto.account_id, userId);
+    <span class="kw">const</span> category = <span class="kw">await</span> <span class="kw">this</span>.references.<span class="fn">category</span>(dto.category_id, userId);
+    <span class="kw">const</span> tx = account.<span class="fn">recordTransaction</span>(category, dto.type, dto.amount, dto.date); <span class="cm">// Creator</span>
+    <span class="kw">const</span> saved = <span class="kw">await</span> <span class="kw">this</span>.transactions.<span class="fn">save</span>(tx); <span class="cm">// Repository</span>
+    <span class="kw">return</span> { ...saved, budget_alerts: <span class="kw">await</span> <span class="kw">this</span>.budgetMonitor.<span class="fn">alertsFor</span>(saved) }; <span class="cm">// R6</span>
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Low Coupling (left), High Cohesion (right) -->
+  <div class="row">
+    <div class="card">
+      <h2><span class="en">4. Low Coupling</span> – وابستگی کم</h2>
+      <div class="body">
+        <p><b class="label">مفهوم:</b> ارتباط بین کلاس‌ها را تا حد امکان کم کنید.</p>
+        <p><b class="label">مثال در سیستم مدیریت مالی:</b> Use Caseها به جای وابستگی مستقیم به Prisma، از interface مخزن <span class="cls">IAccountRepository</span> استفاده می‌کنند و NestJS پیاده‌سازی را با token تزریق می‌کند.</p>
+        <div class="visual">
+          <div class="uml">
+            <div class="name"><span class="stereo">«interface»</span>IAccountRepository</div>
+            <div class="sec">+ findForUser(id, userId)
++ create(account)
++ update(account)
++ delete(account)</div>
+          </div>
+          <svg class="arrow" viewBox="0 0 56 24"><path d="M2 12 H48 M38 4 L50 12 L38 20" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="code"><span class="kw">class</span> <span class="ty">CreateTransferUseCase</span> {
+  <span class="kw">constructor</span>(
+    <span class="fn">@Inject</span>(ACCOUNT_REPOSITORY)
+    <span class="kw">private</span> accounts: <span class="ty">IAccountRepository</span>,
+  ) {}
+}
+<span class="cm">// module: { provide: ACCOUNT_REPOSITORY,</span>
+<span class="cm">//           useClass: AccountRepository }</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">5. High Cohesion</span> – انسجام بالا</h2>
+      <div class="body">
+        <p><b class="label">مفهوم:</b> هر کلاس فقط یک مسئولیت مشخص داشته باشد.</p>
+        <p><b class="label">مثال در سیستم مدیریت مالی:</b> کلاس <span class="cls">BudgetMonitor</span> فقط هشدار عبور از سقف بودجه را می‌دهد (FR7، R6)، نه کارهای دیگر؛ خودش هم چیزی حساب نمی‌کند و از هر بودجه می‌پرسد.</p>
+        <div class="visual">
+          <div class="uml">
+            <div class="name">BudgetMonitor</div>
+            <div class="sec">+ alertsFor(
+    transaction
+  ): string[]</div>
+          </div>
+          <svg class="arrow" viewBox="0 0 56 24"><path d="M2 12 H48 M38 4 L50 12 L38 20" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="code"><span class="kw">class</span> <span class="ty">BudgetMonitor</span> {
+  <span class="kw">async</span> <span class="fn">alertsFor</span>(tx) {
+    <span class="kw">if</span> (!tx.<span class="fn">isExpense</span>()) <span class="kw">return</span> [];
+    <span class="kw">const</span> budgets = <span class="kw">await</span> <span class="kw">this</span>.budgets
+      .<span class="fn">findForCategoryOn</span>(tx.userId,
+         tx.categoryId, tx.date);
+    <span class="kw">return</span> budgets
+      .<span class="fn">filter</span>(b => b.<span class="fn">isOverBudget</span>())
+      .<span class="fn">map</span>(b => b.<span class="fn">alertMessage</span>());
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">جزئیات بیشتر و الگوهای Pure Fabrication، Indirection و Protected Variations در <span class="ltr">docs/grasp.md</span></div>
+</div>
+</body>
+</html>

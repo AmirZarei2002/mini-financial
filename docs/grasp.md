@@ -2,6 +2,8 @@
 
 این سند نشان می‌دهد هر الگوی GRASP کجای بک‌اند ([backend/](../backend/)، با **NestJS + Prisma**) پیاده شده است. کلاس‌های دامنه همان کلاس‌های [Class Diagram](class-diagram.md) هستند و هر قانون (R1 تا R6) و نیازمندی (FR1 تا FR11) از [SRS](srs.md) به یک کلاس مشخص سپرده شده است.
 
+![الگوهای مهم GRASP در سیستم مدیریت مالی شخصی](images/grasp-poster.png)
+
 ## ساختار لایه‌ها
 
 هر ماژول (مثل `accounts`، `transactions`، `budgets`) سه لایه دارد:
