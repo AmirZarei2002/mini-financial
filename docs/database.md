@@ -12,6 +12,7 @@ erDiagram
     users ||--o{ budgets : "تعیین می‌کند"
     users ||--o{ recurring_transactions : "تعریف می‌کند"
     users ||--o{ savings_goals : "دارد"
+    users ||--o{ api_tokens : "نشست ورود"
     accounts ||--o{ transactions : "شامل"
     accounts ||--o{ transfers : "مبدأ"
     accounts ||--o{ transfers : "مقصد"
@@ -35,8 +36,8 @@ erDiagram
         INTEGER user_id FK
         TEXT name
         TEXT type
-        INTEGER initial_balance
-        INTEGER is_active
+        BIGINT initial_balance
+        BOOLEAN is_active
         TEXT created_at
     }
     categories {
@@ -53,7 +54,7 @@ erDiagram
         INTEGER account_id FK
         INTEGER category_id FK
         TEXT type
-        INTEGER amount
+        BIGINT amount
         TEXT occurred_on
         TEXT description
         TEXT created_at
@@ -63,7 +64,7 @@ erDiagram
         INTEGER user_id FK
         INTEGER from_account_id FK
         INTEGER to_account_id FK
-        INTEGER amount
+        BIGINT amount
         TEXT occurred_on
         TEXT description
         TEXT created_at
@@ -81,7 +82,7 @@ erDiagram
         INTEGER id PK
         INTEGER user_id FK
         INTEGER category_id FK
-        INTEGER amount
+        BIGINT amount
         TEXT period_start
         TEXT period_end
         TEXT created_at
@@ -92,23 +93,30 @@ erDiagram
         INTEGER account_id FK
         INTEGER category_id FK
         TEXT type
-        INTEGER amount
+        BIGINT amount
         TEXT frequency
         TEXT start_on
         TEXT end_on
         TEXT next_run_on
         TEXT description
-        INTEGER is_active
+        BOOLEAN is_active
         TEXT created_at
     }
     savings_goals {
         INTEGER id PK
         INTEGER user_id FK
         TEXT name
-        INTEGER target_amount
-        INTEGER saved_amount
+        BIGINT target_amount
+        BIGINT saved_amount
         TEXT deadline
-        INTEGER is_achieved
+        BOOLEAN is_achieved
+        TEXT created_at
+    }
+    api_tokens {
+        INTEGER id PK
+        INTEGER user_id FK
+        TEXT token_hash UK
+        TEXT expires_at
         TEXT created_at
     }
 ```
@@ -134,8 +142,8 @@ erDiagram
 | user_id | INTEGER | کلید خارجی به users |
 | name | TEXT | الزامی، یکتا برای هر کاربر |
 | type | TEXT | cash، bank، card یا wallet |
-| initial_balance | INTEGER | موجودی اولیه |
-| is_active | INTEGER | ۰ یا ۱ |
+| initial_balance | BIGINT | موجودی اولیه |
+| is_active | BOOLEAN | ۰ یا ۱ |
 | created_at | TEXT | زمان ایجاد |
 
 ### categories (دسته‌ها)
@@ -158,7 +166,7 @@ erDiagram
 | account_id | INTEGER | کلید خارجی به accounts |
 | category_id | INTEGER | کلید خارجی به categories |
 | type | TEXT | income یا expense |
-| amount | INTEGER | بزرگ‌تر از صفر (تومان) |
+| amount | BIGINT | بزرگ‌تر از صفر (تومان) |
 | occurred_on | TEXT | تاریخ تراکنش |
 | description | TEXT | توضیح |
 | created_at | TEXT | زمان ایجاد |
@@ -171,7 +179,7 @@ erDiagram
 | user_id | INTEGER | کلید خارجی به users |
 | from_account_id | INTEGER | کلید خارجی به accounts (مبدأ) |
 | to_account_id | INTEGER | کلید خارجی به accounts (مقصد)، مخالف مبدأ |
-| amount | INTEGER | بزرگ‌تر از صفر |
+| amount | BIGINT | بزرگ‌تر از صفر |
 | occurred_on | TEXT | تاریخ انتقال |
 | description | TEXT | توضیح |
 | created_at | TEXT | زمان ایجاد |
@@ -198,7 +206,7 @@ erDiagram
 | id | INTEGER | کلید اصلی |
 | user_id | INTEGER | کلید خارجی به users |
 | category_id | INTEGER | کلید خارجی به categories |
-| amount | INTEGER | سقف بودجه، بزرگ‌تر از صفر |
+| amount | BIGINT | سقف بودجه، بزرگ‌تر از صفر |
 | period_start | TEXT | شروع دوره |
 | period_end | TEXT | پایان دوره، بعد از شروع |
 | created_at | TEXT | زمان ایجاد |
@@ -212,13 +220,13 @@ erDiagram
 | account_id | INTEGER | کلید خارجی به accounts |
 | category_id | INTEGER | کلید خارجی به categories |
 | type | TEXT | income یا expense |
-| amount | INTEGER | بزرگ‌تر از صفر |
+| amount | BIGINT | بزرگ‌تر از صفر |
 | frequency | TEXT | daily، weekly، monthly یا yearly |
 | start_on | TEXT | تاریخ شروع |
 | end_on | TEXT | تاریخ پایان (اختیاری) |
 | next_run_on | TEXT | تاریخ اجرای بعدی |
 | description | TEXT | توضیح |
-| is_active | INTEGER | ۰ یا ۱ |
+| is_active | BOOLEAN | ۰ یا ۱ |
 | created_at | TEXT | زمان ایجاد |
 
 ### savings_goals (اهداف پس‌انداز)
@@ -228,10 +236,22 @@ erDiagram
 | id | INTEGER | کلید اصلی |
 | user_id | INTEGER | کلید خارجی به users |
 | name | TEXT | الزامی |
-| target_amount | INTEGER | مبلغ هدف، بزرگ‌تر از صفر |
-| saved_amount | INTEGER | مبلغ پس‌انداز شده |
+| target_amount | BIGINT | مبلغ هدف، بزرگ‌تر از صفر |
+| saved_amount | BIGINT | مبلغ پس‌انداز شده |
 | deadline | TEXT | مهلت (اختیاری) |
-| is_achieved | INTEGER | ۰ یا ۱ |
+| is_achieved | BOOLEAN | ۰ یا ۱ |
+| created_at | TEXT | زمان ایجاد |
+
+### api_tokens (توکن‌های ورود)
+
+بعد از ورود، بک‌اند یک توکن تصادفی به کاربر می‌دهد. فقط hash (SHA-256) توکن ذخیره می‌شود و با خروج کاربر حذف می‌شود.
+
+| ستون | نوع | قید |
+|---|---|---|
+| id | INTEGER | کلید اصلی |
+| user_id | INTEGER | کلید خارجی به users |
+| token_hash | TEXT | الزامی، یکتا |
+| expires_at | TEXT | زمان انقضا (۳۰ روز بعد از ورود) |
 | created_at | TEXT | زمان ایجاد |
 
 ## روابط جداول
@@ -246,6 +266,7 @@ erDiagram
 | users | budgets | one to many | هر کاربر چند بودجه دارد |
 | users | recurring_transactions | one to many | هر کاربر چند تراکنش تکراری دارد |
 | users | savings_goals | one to many | هر کاربر چند هدف پس‌انداز دارد |
+| users | api_tokens | one to many | هر کاربر می‌تواند روی چند دستگاه وارد شده باشد |
 | accounts | transactions | one to many | هر تراکنش در یک حساب ثبت می‌شود |
 | accounts | transfers | one to many (دو بار) | هر انتقال یک حساب مبدأ و یک حساب مقصد دارد |
 | accounts | recurring_transactions | one to many | هر تراکنش تکراری به یک حساب وصل است |

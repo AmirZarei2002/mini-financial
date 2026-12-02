@@ -4,11 +4,24 @@
 
 ## وضعیت
 
-در مرحله برنامه‌ریزی. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
+بک‌اند (NestJS + Prisma + SQLite) کامل شده و همه نیازمندی‌های SRS را پوشش می‌دهد. فرانت‌اند هنوز ساخته نشده. برنامه کامل ویژگی‌ها در [docs/scope/scope.md](docs/scope/scope.md) است.
+
+## بک‌اند
+
+راهنمای کامل برای اعضای تیم: [docs/backend-guide.md](docs/backend-guide.md). خلاصه راه‌اندازی و مسیرهای API در [backend/README.md](backend/README.md) است.
+
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run db:setup
+npm run start:dev   # http://localhost:3000/api/v1
+npm run test:all
+```
 
 ## دیتابیس
 
-فایل [database/schema.sql](database/schema.sql) شامل ۹ جدول (کاربران، حساب‌ها، دسته‌ها، تراکنش‌ها، انتقال بین حساب‌ها، برچسب‌ها، بودجه، تراکنش‌های تکراری و اهداف پس‌انداز)، ۴ view گزارش (موجودی حساب‌ها، خلاصه ماهانه، هزینه به تفکیک دسته، وضعیت بودجه) و داده نمونه برای دو کاربر است.
+فایل [database/schema.sql](database/schema.sql) شامل ۱۰ جدول (کاربران، حساب‌ها، دسته‌ها، تراکنش‌ها، انتقال بین حساب‌ها، برچسب‌ها، بودجه، تراکنش‌های تکراری، اهداف پس‌انداز و توکن‌های ورود)، ۴ view گزارش (موجودی حساب‌ها، خلاصه ماهانه، هزینه به تفکیک دسته، وضعیت بودجه) و داده نمونه برای دو کاربر است (ali@example.com و sara@example.com با رمز password123).
 
 ساخت دیتابیس با SQLite:
 
@@ -22,4 +35,6 @@ sqlite3 mini_financial.db < database/schema.sql
 - [Use Cases](docs/use-cases.md)
 - [Activity Diagrams](docs/activity-diagrams.md)
 - [Class Diagram](docs/class-diagram.md)
+- [GRASP](docs/grasp.md)
+- [راهنمای کامل بک‌اند](docs/backend-guide.md) (برای اعضای تیم)
 - [DB Tables](docs/database.md)
